@@ -1,0 +1,67 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  
+  --color-electric-purple: #A020F0;
+  --color-neon-cyan: #00F0FF;
+  --color-vibrant-orange: #FF6B35;
+  --color-deep-indigo: #1A1A3A;
+  --color-dark-bg: #0F0C29;
+}
+
+@layer base {
+  body {
+    @apply font-sans bg-dark-bg text-white antialiased overflow-x-hidden;
+    background: linear-gradient(135deg, #0F0C29 0%, #302B63 50%, #24243E 100%);
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl shadow-xl;
+  }
+  
+  .neon-glow {
+    box-shadow: 0 0 15px rgba(160, 32, 240, 0.3);
+  }
+  
+  .neon-border-purple {
+    @apply border-electric-purple/50 shadow-[0_0_8px_rgba(160,32,240,0.4)];
+  }
+  
+  .neon-border-cyan {
+    @apply border-neon-cyan/50 shadow-[0_0_8px_rgba(0,240,255,0.4)];
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-dark-bg;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-electric-purple/50 rounded-full hover:bg-electric-purple;
+}
+
+/* Animations */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
